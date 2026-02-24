@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Lắc Quẻ Lì Xì</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: radial-gradient(circle at top, #8b0000, #4b0000);
+    color: white;
+    text-align: center;
+    overflow: hidden;
+}
+
+h1 {
+    margin-top: 50px;
+    font-size: 36px;
+}
+
+#box {
+    width: 150px;
+    height: 150px;
+    margin: 50px auto;
+    background: gold;
+    border-radius: 20px;
+    line-height: 150px;
+    font-size: 24px;
+    font-weight: bold;
+    color: #8b0000;
+    box-shadow: 0 0 30px rgba(255,215,0,0.7);
+    transition: transform 0.1s;
+}
+
+.shake {
+    animation: shake 0.6s;
+}
+
+@keyframes shake {
+    0% { transform: translateX(0); }
+    25% { transform: translateX(-15px); }
+    50% { transform: translateX(15px); }
+    75% { transform: translateX(-15px); }
+    100% { transform: translateX(0); }
+}
+
+#money {
+    font-size: 50px;
+    margin-top: 30px;
+    font-weight: bold;
+}
+
+button {
+    padding: 15px 40px;
+    font-size: 20px;
+    border: none;
+    border-radius: 30px;
+    background: gold;
+    color: #8b0000;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+button:disabled {
+    background: #ccc;
+    cursor: not-allowed;
+    color: #666;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🎲 MỞ HỘP QUÀ NHẬN LÌ XÌ 🎲</h1>
+
+<div id="box">LẮC</div>
+
+<button id="btn" onclick="lacQue()">Mở Quà</button>
+
+<div id="money"></div>
+
+<script>
+
+window.onload = function() {
+    if (localStorage.getItem("liXiReceived")) {
+        let saved = localStorage.getItem("liXiAmount");
+        document.getElementById("money").innerHTML =
+            "Bạn đã nhận: " + parseInt(saved).toLocaleString("vi-VN") + " đ";
+        document.getElementById("btn").disabled = true;
+        document.getElementById("box").innerHTML = "ĐÃ NHẬN";
+    }
+};
+
+function lacQue() {
+
+    if (localStorage.getItem("liXiReceived")) return;
+
+    let box = document.getElementById("box");
+    box.classList.add("shake");
+
+    setTimeout(function() {
+        box.classList.remove("shake");
+
+        let rand = Math.random() * 100;
+        let amount = 0;
+
+        if (rand < 40) {
+            amount = 20000;
+        } else if (rand < 60) {
+            amount = 40000;
+        } else if (rand < 80) {
+            amount = 60000;
+        } else if (rand < 90) {
+            amount = 80000;
+        } else {
+            amount = 100000;
+        }
+
+        document.getElementById("money").innerHTML =
+            amount.toLocaleString("vi-VN") + " đ";
+
+        box.innerHTML = "🎁";
+
+        localStorage.setItem("liXiReceived", "true");
+        localStorage.setItem("liXiAmount", amount);
+
+        document.getElementById("btn").disabled = true;
+
+    }, 700);
+}
+
+</script>
+
+</body>
+</html>
